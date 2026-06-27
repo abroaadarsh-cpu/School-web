@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBHS Gabber Massan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2ECDC;
+    --paper-2:#EAE2CB;
+    --ink:#23291F;
+    --green:#1F4D3D;
+    --green-dk:#143228;
+    --mustard:#C98A2C;
+    --rust:#A3402B;
+    --sage:#DCE3D2;
+    --line: rgba(35,41,31,0.18);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0, transparent 31px, var(--line) 32px),
+      linear-gradient(180deg, var(--paper-2), var(--paper));
+    color:var(--ink);
+    font-family:'Source Serif 4', serif;
+    min-height:100vh;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 80px;}
+  header.bandhead{
+    border:2px solid var(--green);
+    border-radius:2px;
+    background:var(--paper);
+    padding:22px 24px 18px;
+    position:relative;
+    box-shadow:0 1px 0 var(--green);
+  }
+  header.bandhead::before{
+    content:"";
+    position:absolute; inset:6px;
+    border:1px solid var(--mustard);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:.18em;
+    font-size:11px;
+    color:var(--rust);
+    text-transform:uppercase;
+  }
+  h1.school{
+    font-family:'Playfair Display', serif;
+    font-weight:800;
+    font-size:clamp(28px,5vw,44px);
+    margin:6px 0 4px;
+    color:var(--green-dk);
+    letter-spacing:.01em;
+  }
+  .subline{font-size:14.5px;color:#46402f;max-width:620px;line-height:1.5;}
+  .stampcorner{
+    position:absolute; top:16px; right:16px;
+    width:74px;height:74px;border-radius:50%;
+    border:3px solid var(--rust); color:var(--rust);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-weight:700;
+    font-size:9px; text-align:center; line-height:1.2;
+    transform:rotate(-8deg); opacity:.85;
+    letter-spacing:.05em;
+  }
+  nav.tabs{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin:22px 0 24px;
+  }
+  nav.tabs button{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px; letter-spacing:.04em;
+    padding:9px 14px;
+    background:var(--paper);
+    border:1.5px solid var(--green);
+    color:var(--green-dk);
+    border-radius:2px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  nav.tabs button:hover{background:var(--sage);}
+  nav.tabs button.active{background:var(--green); color:var(--paper); border-color:var(--green-dk);}
+  section.panel{
+    border:1.5px solid var(--green);
+    background:rgba(242,236,220,.6);
+    backdrop-filter:blur(1px);
+    border-radius:2px;
+    padding:24px;
+    margin-bottom:18px;
+  }
+  h2.title{
+    font-family:'Playfair Display', serif;
+    font-size:22px; margin:0 0 4px; color:var(--green-dk);
+    display:flex; align-items:baseline; gap:10px;
+  }
+  h2.title .num{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--mustard); font-weight:700;}
+  p.lede{color:#5a5340; font-size:14px; margin:0 0 18px;}
+  .grid{display:grid; gap:14px;}
+  .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+  .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
+  .card{
+    border:1px solid var(--line);
+    background:var(--paper);
+    padding:14px 16px;
+    border-radius:2px;
+  }
+  .card h3{margin:0 0 6px; font-size:15px; font-family:'Playfair Display'; color:var(--green-dk);}
+  .card .muted{font-size:12.5px; color:#6b6450;}
+  input,textarea,select{
+    font-family:'Source Serif 4', serif;
+    font-size:14px;
+    padding:9px 10px;
+    border:1px solid var(--green);
+    border-radius:2px;
+    background:#fffdf7;
+    color:var(--ink);
+    width:100%;
+  }
+  input[type=password]{font-family:'JetBrains Mono',monospace;}
+  label{font-size:12px; color:#544e3a; font-family:'JetBrains Mono',monospace; letter-spacing:.03em; display:block; margin-bottom:4px;}
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;}
+  .row > div{flex:1; min-width:140px;}
+  button.btn{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.03em;
+    background:var(--green); color:var(--paper); border:none;
+    padding:10px 16px; border-radius:2px; cursor:pointer;
+  }
+  button.btn:hover{background:var(--green-dk);}
+  button.btn.outline{background:transparent; color:var(--rust); border:1.5px solid var(--rust);}
+  button.btn.outline:hover{background:var(--rust); color:var(--paper);}
+  .stampresult{
+    margin-top:18px;
+    border:3px solid var(--rust);
+    border-radius:4px;
+    padding:18px 20px;
+    transform:rotate(-1deg);
+    background:repeating-linear-gradient(135deg, rgba(163,64,43,.04) 0 8px, transparent 8px 16px);
+  }
+  .stampresult h3{margin:0 0 8px; color:var(--rust); font-family:'Playfair Display'; letter-spacing:.04em;}
+  .stampresult .score{font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:700; color:var(--green-dk);}
+  .pill{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px; padding:3px 9px; border-radius:20px; background:var(--sage); color:var(--green-dk); margin-right:6px;}
+  .fineprint{font-size:11.5px; color:#857c63; margin-top:10px;}
+  .lockbar{display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; margin-bottom:18px;}
+  .editing-on{border-color:var(--mustard); background:#FBF3DF;}
+  details{border:1px solid var(--line); border-radius:2px; margin-bottom:8px; background:var(--paper);}
+  summary{padding:10px 14px; cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:13px;}
+  details[open] summary{color:var(--green-dk);}
+  .essay-body{padding:0 16px 16px; font-size:14.5px; line-height:1.65;}
+  .imgwrap{display:flex; gap:14px; flex-wrap:wrap;}
+  .imgwrap a.btn{display:inline-block; text-decoration:none;}
+  .footer-note{text-align:center; font-size:12px; color:#857c63; margin-top:30px; font-family:'JetBrains Mono',monospace;}
+  .badge-row{display:flex; gap:8px; margin-top:10px;}
+  .delbtn{background:transparent;border:1px solid var(--rust); color:var(--rust); font-family:'JetBrains Mono',monospace; font-size:11px; padding:5px 9px; border-radius:2px; cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="bandhead">
+    <div class="stampcorner">EST.<br>REGISTER<br>OFFICE</div>
+    <div class="eyebrow">Government Boys High School</div>
+    <h1 class="school">GBHS Gabber Massan</h1>
+    <p class="subline">A high school for classes 6–10, serving the village of Gabber Massan near the railway station. The most well-known school in the area — this is its register.</p>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <main id="panels"></main>
+
+  <p class="footer-note">GBHS GABBER MASSAN · STUDENT &amp; STAFF REGISTER · MAINTAINED DIGITALLY</p>
+</div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const CLASSES = ["Class 6","Class 7","Class 8","Class 9","Class 10"];
+const ADMIN_PASSWORD = "1234///(((";
+
+const DEFAULT_DATA = {
+  staff: { hm: "Waseem Junejo", fa: "Josh Muhammad Abro", cleric: "Sajjan Hussain" },
+  classTeachers: {
+    "Class 6":"Gulam Ali", "Class 7":"Aslam", "Class 8":"Gulam Nabi",
+    "Class 9":"Naeem", "Class 10":"Meer Muhammad Kolachi"
+  },
+  studentCounts: { "Class 6":{boys:0,girls:0}, "Class 7":{boys:0,girls:0}, "Class 8":{boys:0,girls:0}, "Class 9":{boys:0,girls:0}, "Class 10":{boys:0,girls:0} },
+  studentNames: { "Class 6":[], "Class 7":[], "Class 8":[], "Class 9":[], "Class 10":[] },
+  teachers: [],
+  results: {}, // rollNo -> {marks, total}
+  imagesLink: "https://share.google/S4uxZnKcrW8JWbcUF",
+  contactPhone: "+92 311 2396310"
+};
+
+const ESSAY_TITLES = [
+"My School","My Best Friend","A Visit to the Railway Station","My Village",
+"The Importance of Education","My Favourite Teacher","A Rainy Day","My Daily Routine",
+"Discipline in Life","Kindness","Time and its Value","Honesty is the Best Policy",
+"My Mother","My Father","Our National Flag","Independence Day","Labour Day",
+"A Visit to a Hospital","My Hobby","Books — Our Best Friends","Cleanliness",
+"My Class Room","A Cricket Match I Watched","The Farmer","Computer and its Uses",
+"My Ambition in Life","A Wonder of Science","Trees are Our Friends","Water Conservation",
+"My Favourite Season","Pakistan — My Country","Sindh — My Province","Unity is Strength",
+"A Visit to a Mosque","Patriotism","The Value of Discipline in Student Life","My Neighbour",
+"A Memorable Day in My Life","The Person I Admire Most","My First Day at School","Load Shedding",
+"The Uses of Mobile Phone","Advantages and Disadvantages of Social Media","A Letter to My Friend",
+"Save Energy, Save Future","Importance of Sports","My Favourite Game","Traffic Rules",
+"A Visit to a Fair","Flood in Sindh","Drought and its Effects","Importance of Agriculture",
+"Wheat — The Major Crop of Sindh","My Favourite Book","Library and its Uses","A Good Citizen",
+"Examinations","How I Spent My Holidays","A Picnic with Family","Co-education",
+"Importance of English Language","Mother Tongue","Quaid-e-Azam Muhammad Ali Jinnah","Allama Iqbal",
+"A National Hero","If I Become the Headmaster","If I Were a Teacher","Truthfulness",
+"Helping the Poor","Brotherhood","Importance of Prayer","Ramadan",
+"Eid Day","A Wedding Ceremony I Attended","Our Cultural Heritage","Folk Music of Sindh",
+"Sufi Saints of Sindh","Shah Abdul Latif Bhittai","A River Near My Village","Seasons of Pakistan",
+"Importance of Rain","Drought","Deforestation","Pollution and its Control",
+"Global Warming","Save the Environment","My Dream House","A Useful Animal",
+"My Pet","Kite Flying","A Visit to a Zoo","Importance of Exercise",
+"Health is Wealth","Junk Food and its Effects","Importance of Sleep","A Good Habit",
+"A Bad Habit and How to Overcome It","Punctuality","Hard Work is the Key to Success","Failure is a Stepping Stone to Success",
+"Why I Want to Become a Doctor","Why I Want to Become a Teacher","My Plan After Class 10"
+];
+
+/* ---------------- STATE / STORAGE ---------------- */
+let data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+let essays = {}; // index -> body text
+let isAdmin = false;
+let activeTab = "results";
+
+async function loadAll(){
+  try{
+    const r = await window.storage.get('school-data', true);
+    if(r && r.value) data = JSON.parse(r.value);
+  }catch(e){ /* not found yet, use defaults */ }
+  try{
+    const r2 = await window.storage.get('school-essays', true);
+    if(r2 && r2.value) essays = JSON.parse(r2.value);
+  }catch(e){}
+  render();
+}
+async function saveData(){
+  try{ await window.storage.set('school-data', JSON.stringify(data), true); }
+  catch(e){ console.error('save failed', e); }
+}
+async function saveEssays(){
+  try{ await window.storage.set('school-essays', JSON.stringify(essays), true); }
+  catch(e){ console.error('save failed', e); }
+}
+
+/* ---------------- TABS ---------------- */
+const TABS = [
+  {id:"results", label:"01 · RESULTS"},
+  {id:"students", label:"02 · STUDENTS"},
+  {id:"teachers", label:"03 · TEACHERS"},
+  {id:"classteachers", label:"04 · CLASS TEACHERS"},
+  {id:"staff", label:"05 · HM / F.A / CLERIC"},
+  {id:"essays", label:"06 · ESSAYS"},
+  {id:"images", label:"07 · IMAGES"},
+  {id:"contact", label:"08 · CONTACT US"},
+  {id:"edit", label:"09 · EDIT & PASSWORD"},
+];
+
+function renderTabs(){
+  const nav = document.getElementById('tabs');
+  nav.innerHTML = "";
+  TABS.forEach(t=>{
+    const b = document.createElement('button');
+    b.textContent = t.label;
+    b.className = activeTab===t.id ? "active" : "";
+    b.onclick = ()=>{ activeTab = t.id; render(); };
+    nav.appendChild(b);
+  });
+}
+
+/* ---------------- RENDER ---------------- */
+function render(){
+  renderTabs();
+  const el = document.getElementById('panels');
+  el.innerHTML = "";
+  el.appendChild(PANEL[activeTab]());
+}
+
+function panelShell(num, title, lede){
+  const sec = document.createElement('section');
+  sec.className = 'panel';
+  sec.innerHTML = `<h2 class="title"><span class="num">${num}</span> ${title}</h2><p class="lede">${lede}</p>`;
+  return sec;
+}
+
+const PANEL = {
+
+  results(){
+    const sec = panelShell("01","Results","Type a roll number (1–1000) to view marks on record.");
+    const body = document.createElement('div');
+    body.innerHTML = `
+      <div class="row">
+        <div><label>Roll Number</label><input id="rollLookup" type="number" min="1" max="1000" placeholder="e.g. 456"></div>
+        <div style="flex:0"><button class="btn" id="lookupBtn">See Result</button></div>
+      </div>
+      <div id="resultArea"></div>
+    `;
+    sec.appendChild(body);
+    sec.querySelector('#lookupBtn').onclick = ()=>{
+      const n = sec.querySelector('#rollLookup').value;
+      const area = sec.querySelector('#resultArea');
+      const rec = data.results[n];
+      if(!n){ area.innerHTML = `<p class="fineprint">Enter a roll number first.</p>`; return; }
+      if(!rec){
+        area.innerHTML = `<div class="stampresult"><h3>NOT ON RECORD</h3><p>No result has been entered yet for Roll No. ${n}.</p></div>`;
+      } else {
+        area.innerHTML = `<div class="stampresult">
+          <h3>RESULT — ROLL NO. ${n}</h3>
+          <div class="score">${rec.marks} / ${rec.total}</div>
+          <p class="fineprint">Recorded by the headmaster's office.</p>
+        </div>`;
+      }
+    };
+    return sec;
+  },
+
+  students(){
+    const sec = panelShell("02","Students","Total students, by class and by gender. Updated each year by the headmaster.");
+    const grid = document.createElement('div');
+    grid.className = 'grid cols-3';
+    let totalB=0, totalG=0;
+    CLASSES.forEach(c=>{
+      const cnt = data.studentCounts[c] || {boys:0,girls:0};
+      totalB+=Number(cnt.boys)||0; totalG+=Number(cnt.girls)||0;
+      const card = document.createElement('div');
+      card.className='card';
+      card.innerHTML = `<h3>${c}</h3>
+        <div class="muted">Boys: <b>${cnt.boys||0}</b> &nbsp; Girls: <b>${cnt.girls||0}</b></div>
+        <div class="muted">Total: <b>${(Number(cnt.boys)||0)+(Number(cnt.girls)||0)}</b></div>`;
+      grid.appendChild(card);
+    });
+    sec.appendChild(grid);
+    const totals = document.createElement('p');
+    totals.className='fineprint';
+    totals.style.marginTop='14px';
+    totals.innerHTML = `<span class="pill">Total Boys: ${totalB}</span><span class="pill">Total Girls: ${totalG}</span><span class="pill">Total Students: ${totalB+totalG}</span>`;
+    sec.appendChild(totals);
+
+    const namesWrap = document.createElement('div');
+    namesWrap.style.marginTop = '18px';
+    CLASSES.forEach(c=>{
+      const det = document.createElement('details');
+      const names = (data.studentNames[c]||[]);
+      det.innerHTML = `<summary>${c} — Names (${names.length})</summary>
+        <div class="essay-body">${names.length ? names.map(n=>`<div>· ${n}</div>`).join('') : '<span class="muted">No names entered yet.</span>'}</div>`;
+      namesWrap.appendChild(det);
+    });
+    sec.appendChild(namesWrap);
+    return sec;
+  },
+
+  teachers(){
+    const sec = panelShell("03","Teachers","Teaching staff of the school.");
+    const grid = document.createElement('div');
+    grid.className = 'grid cols-3';
+    if(data.teachers.length===0){
+      grid.innerHTML = `<p class="muted">No teachers entered yet — the headmaster can add staff under Edit &amp; Password.</p>`;
+    }
+    data.teachers.forEach(t=>{
+      const card = document.createElement('div');
+      card.className='card';
+      card.innerHTML = `<h3>${t.name}</h3><div class="muted">${t.subject||''}</div>`;
+      grid.appendChild(card);
+    });
+    sec.appendChild(grid);
+    return sec;
+  },
+
+  classteachers(){
+    const sec = panelShell("04","Class Teachers","One class teacher is responsible for each class.");
+    const grid = document.createElement('div');
+    grid.className = 'grid cols-3';
+    CLASSES.forEach(c=>{
+      const card = document.createElement('div');
+      card.className='card';
+      card.innerHTML = `<h3>${c}</h3><div class="muted">${data.classTeachers[c]||'—'}</div>`;
+      grid.appendChild(card);
+    });
+    sec.appendChild(grid);
+    return sec;
+  },
+
+  staff(){
+    const sec = panelShell("05","Headmaster, F.A &amp; Cleric","The school's senior office holders.");
+    const grid = document.createElement('div');
+    grid.className = 'grid cols-3';
+    grid.innerHTML = `
+      <div class="card"><h3>Headmaster</h3><div class="muted">${data.staff.hm}</div></div>
+      <div class="card"><h3>F.A</h3><div class="muted">${data.staff.fa}</div></div>
+      <div class="card"><h3>Cleric</h3><div class="muted">${data.staff.cleric}</div></div>
+    `;
+    sec.appendChild(grid);
+    return sec;
+  },
+
+  essays(){
+    const sec = panelShell("06","Essays","One hundred essay topics for students. Tap a title to read or, once unlocked, to write it.");
+    const list = document.createElement('div');
+    ESSAY_TITLES.forEach((title, i)=>{
+      const det = document.createElement('details');
+      const text = essays[i] || "";
+      det.innerHTML = `<summary>${String(i+1).padStart(3,'0')} — ${title}</summary>
+        <div class="essay-body">
+          ${isAdmin
+            ? `<textarea rows="6" data-idx="${i}" placeholder="Write the essay here...">${text}</textarea>
+               <div style="margin-top:8px;"><button class="btn saveEssay" data-idx="${i}">Save Essay</button></div>`
+            : (text ? text.replace(/\n/g,'<br>') : '<span class="muted">Not written yet.</span>')
+          }
+        </div>`;
+      list.appendChild(det);
+    });
+    sec.appendChild(list);
+    sec.querySelectorAll('.saveEssay').forEach(btn=>{
+      btn.onclick = async (e)=>{
+        const idx = e.target.getAttribute('data-idx');
+        const ta = sec.querySelector(`textarea[data-idx="${idx}"]`);
+        essays[idx] = ta.value;
+        await saveEssays();
+        btn.textContent = "Saved ✓";
+        setTimeout(()=>btn.textContent="Save Essay", 1200);
+      };
+    });
+    return sec;
+  },
+
+  images(){
+    const sec = panelShell("07","Images","Photographs of the school.");
+    const wrap = document.createElement('div');
+    wrap.className = 'imgwrap';
+    wrap.innerHTML = `<a class="btn" href="${data.imagesLink}" target="_blank" rel="noopener">Open School Photo Album ↗</a>`;
+    sec.appendChild(wrap);
+    sec.querySelector('p.lede').insertAdjacentHTML('afterend','');
+    return sec;
+  },
+
+  contact(){
+    const sec = panelShell("08","Contact Us","Get in touch with the school.");
+    const grid = document.createElement('div');
+    grid.className = 'grid cols-2';
+    grid.innerHTML = `
+      <div class="card">
+        <h3>Phone</h3>
+        <div class="muted"><a href="tel:${data.contactPhone.replace(/\s+/g,'')}" style="color:var(--green-dk); text-decoration:none; font-family:'JetBrains Mono',monospace;">${data.contactPhone}</a></div>
+      </div>
+      <div class="card">
+        <h3>Address</h3>
+        <div class="muted">GBHS Gabber Massan, Gabber Massan village, near the railway station.</div>
+      </div>
+    `;
+    sec.appendChild(grid);
+    return sec;
+  },
+
+  edit(){
+    const sec = panelShell("09","Edit &amp; Password","Headmaster-only area. Enter the password to unlock editing for every section above.");
+    const lock = document.createElement('div');
+    lock.innerHTML = `
+      <div class="lockbar">
+        <div style="max-width:260px"><label>Headmaster Password</label><input id="pw" type="password" placeholder="••••••••"></div>
+        <button class="btn" id="unlockBtn">${isAdmin ? "Lock Editing" : "Unlock Editing"}</button>
+        <span id="lockMsg" class="fineprint"></span>
+      </div>
+    `;
+    sec.appendChild(lock);
+    sec.querySelector('#unlockBtn').onclick = ()=>{
+      if(isAdmin){ isAdmin=false; render(); return; }
+      const val = sec.querySelector('#pw').value;
+      if(val === ADMIN_PASSWORD){ isAdmin = true; render(); }
+      else { sec.querySelector('#lockMsg').textContent = "Incorrect password."; }
+    };
+
+    if(!isAdmin){
+      const note = document.createElement('p');
+      note.className = 'fineprint';
+      note.textContent = "Editing tools for results, students, teachers, staff names and essays will appear here once unlocked.";
+      sec.appendChild(note);
+      return sec;
+    }
+
+    // ----- ADMIN TOOLS -----
+    const tools = document.createElement('div');
+    tools.innerHTML = `<p class="fineprint" style="margin-bottom:16px;">Unlocked. Changes save automatically and are visible to everyone who opens this site.</p>`;
+
+    // Results editor
+    const resultsCard = document.createElement('div');
+    resultsCard.className = 'card editing-on';
+    resultsCard.innerHTML = `<h3>Enter / Update Result</h3>
+      <div class="row">
+        <div><label>Roll No (1–1000)</label><input id="rRoll" type="number" min="1" max="1000"></div>
+        <div><label>Marks</label><input id="rMarks" type="number" placeholder="456"></div>
+        <div><label>Total</label><input id="rTotal" type="number" placeholder="700"></div>
+      </div>
+      <div style="margin-top:10px;"><button class="btn" id="saveResult">Save Result</button></div>`;
+    tools.appendChild(resultsCard);
+    resultsCard.querySelector('#saveResult').onclick = async ()=>{
+      const roll = resultsCard.querySelector('#rRoll').value;
+      const marks = resultsCard.querySelector('#rMarks').value;
+      const total = resultsCard.querySelector('#rTotal').value;
+      if(!roll||!marks||!total) return;
+      data.results[roll] = {marks, total};
+      await saveData();
+      render();
+    };
+
+    // Student counts editor
+    const studCard = document.createElement('div');
+    studCard.className = 'card editing-on';
+    studCard.style.marginTop='14px';
+    studCard.innerHTML = `<h3>Student Counts by Class</h3>` + CLASSES.map(c=>{
+      const cnt = data.studentCounts[c]||{boys:0,girls:0};
+      return `<div class="row" style="margin-top:8px;">
+        <div style="flex:0 0 90px;"><b>${c}</b></div>
+        <div><label>Boys</label><input class="boysIn" data-c="${c}" type="number" value="${cnt.boys||0}"></div>
+        <div><label>Girls</label><input class="girlsIn" data-c="${c}" type="number" value="${cnt.girls||0}"></div>
+      </div>`;
+    }).join('') + `<div style="margin-top:10px;"><button class="btn" id="saveCounts">Save Counts</button></div>`;
+    tools.appendChild(studCard);
+    studCard.querySelector('#saveCounts').onclick = async ()=>{
+      CLASSES.forEach(c=>{
+        const b = studCard.querySelector(`.boysIn[data-c="${c}"]`).value;
+        const g = studCard.querySelector(`.girlsIn[data-c="${c}"]`).value;
+        data.studentCounts[c] = {boys:b, girls:g};
+      });
+      await saveData();
+      render();
+    };
+
+    // Student names editor
+    const namesCard = document.createElement('div');
+    namesCard.className = 'card editing-on';
+    namesCard.style.marginTop='14px';
+    namesCard.innerHTML = `<h3>Add Student Name</h3>
+      <div class="row">
+        <div><label>Class</label>
+          <select id="nameClass">${CLASSES.map(c=>`<option value="${c}">${c}</option>`).join('')}</select>
+        </div>
+        <div><label>Student Name</label><input id="studentName" type="text" placeholder="Full name"></div>
+        <div style="flex:0"><button class="btn" id="addName">Add</button></div>
+      </div>`;
+    tools.appendChild(namesCard);
+    namesCard.querySelector('#addName').onclick = async ()=>{
+      const c = namesCard.querySelector('#nameClass').value;
+      const n = namesCard.querySelector('#studentName').value.trim();
+      if(!n) return;
+      data.studentNames[c] = data.studentNames[c]||[];
+      data.studentNames[c].push(n);
+      namesCard.querySelector('#studentName').value='';
+      await saveData();
+    };
+
+    // Teachers editor
+    const teachCard = document.createElement('div');
+    teachCard.className = 'card editing-on';
+    teachCard.style.marginTop='14px';
+    teachCard.innerHTML = `<h3>Teachers</h3>
+      <div class="row">
+        <div><label>Name</label><input id="tName" type="text"></div>
+        <div><label>Subject</label><input id="tSubject" type="text"></div>
+        <div style="flex:0"><button class="btn" id="addTeacher">Add</button></div>
+      </div>
+      <div style="margin-top:12px;">${data.teachers.map((t,i)=>`<div class="row" style="margin-bottom:6px;"><div>${t.name} — ${t.subject||''}</div><button class="delbtn" data-i="${i}">Remove</button></div>`).join('')}</div>`;
+    tools.appendChild(teachCard);
+    teachCard.querySelector('#addTeacher').onclick = async ()=>{
+      const n = teachCard.querySelector('#tName').value.trim();
+      const s = teachCard.querySelector('#tSubject').value.trim();
+      if(!n) return;
+      data.teachers.push({name:n, subject:s});
+      await saveData();
+      render();
+    };
+    teachCard.querySelectorAll('.delbtn').forEach(b=>{
+      b.onclick = async ()=>{
+        data.teachers.splice(Number(b.getAttribute('data-i')),1);
+        await saveData();
+        render();
+      };
+    });
+
+    // Class teachers editor
+    const ctCard = document.createElement('div');
+    ctCard.className = 'card editing-on';
+    ctCard.style.marginTop='14px';
+    ctCard.innerHTML = `<h3>Class Teachers</h3>` + CLASSES.map(c=>`
+      <div class="row" style="margin-top:8px;">
+        <div style="flex:0 0 90px;"><b>${c}</b></div>
+        <div><input class="ctIn" data-c="${c}" type="text" value="${data.classTeachers[c]||''}"></div>
+      </div>`).join('') + `<div style="margin-top:10px;"><button class="btn" id="saveCT">Save</button></div>`;
+    tools.appendChild(ctCard);
+    ctCard.querySelector('#saveCT').onclick = async ()=>{
+      CLASSES.forEach(c=>{
+        data.classTeachers[c] = ctCard.querySelector(`.ctIn[data-c="${c}"]`).value;
+      });
+      await saveData();
+      render();
+    };
+
+    // Staff editor
+    const staffCard = document.createElement('div');
+    staffCard.className = 'card editing-on';
+    staffCard.style.marginTop='14px';
+    staffCard.innerHTML = `<h3>Headmaster / F.A / Cleric</h3>
+      <div class="row">
+        <div><label>Headmaster</label><input id="sHm" type="text" value="${data.staff.hm}"></div>
+        <div><label>F.A</label><input id="sFa" type="text" value="${data.staff.fa}"></div>
+        <div><label>Cleric</label><input id="sCleric" type="text" value="${data.staff.cleric}"></div>
+      </div>
+      <div style="margin-top:10px;"><button class="btn" id="saveStaff">Save</button></div>`;
+    tools.appendChild(staffCard);
+    staffCard.querySelector('#saveStaff').onclick = async ()=>{
+      data.staff.hm = staffCard.querySelector('#sHm').value;
+      data.staff.fa = staffCard.querySelector('#sFa').value;
+      data.staff.cleric = staffCard.querySelector('#sCleric').value;
+      await saveData();
+      render();
+    };
+
+    // Contact phone editor
+    const contactCard = document.createElement('div');
+    contactCard.className = 'card editing-on';
+    contactCard.style.marginTop='14px';
+    contactCard.innerHTML = `<h3>Contact Phone</h3>
+      <div class="row">
+        <div><input id="cPhone" type="text" value="${data.contactPhone}"></div>
+        <div style="flex:0"><button class="btn" id="saveContact">Save</button></div>
+      </div>`;
+    tools.appendChild(contactCard);
+    contactCard.querySelector('#saveContact').onclick = async ()=>{
+      data.contactPhone = contactCard.querySelector('#cPhone').value;
+      await saveData();
+      render();
+    };
+
+    sec.appendChild(tools);
+    return sec;
+  }
+};
+
+loadAll();
+</script>
+</body>
+</html>
